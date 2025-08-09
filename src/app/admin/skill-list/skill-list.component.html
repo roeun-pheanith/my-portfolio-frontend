@@ -1,0 +1,51 @@
+<div class="container my-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Manage Skills</h2>
+    <a class="btn btn-primary" routerLink="/admin/skills/new">Add New Skill</a>
+  </div>
+
+  <div *ngIf="isLoading" class="text-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && skills.length === 0" class="text-center text-muted">
+    No skills found.
+  </div>
+
+  <div *ngIf="!isLoading && skills.length > 0" class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Proficiency</th>
+          <th>Featured</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let skill of skills">
+          <td>{{ skill.id }}</td>
+          <td>{{ skill.name }}</td>
+          <td>{{ skill.proficiency }}</td>
+          <td>{{ skill.featured ? "Yes" : "No" }}</td>
+          <td>
+            <a
+              class="btn btn-sm btn-info me-2"
+              [routerLink]="['/admin/skills/edit', skill.id]"
+              >Edit</a
+            >
+            <button
+              class="btn btn-sm btn-danger"
+              (click)="onDeleteSkill(skill.id)"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

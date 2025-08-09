@@ -1,0 +1,7 @@
+export enum ExperienceType {
+  WORK = 'WORK',
+  FREELANCE = 'FREELANCE',
+  INTERNSHIP = 'INTERNSHIP',
+  VOLUNTEER = 'VOLUNTEER',
+  EDUCATION = 'EDUCATION',
+}

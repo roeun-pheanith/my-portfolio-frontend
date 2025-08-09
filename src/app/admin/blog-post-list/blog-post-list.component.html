@@ -1,0 +1,54 @@
+<div class="container my-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Blog Post Management</h2>
+    <a routerLink="/admin/posts/new" class="btn btn-primary">Create New Post</a>
+  </div>
+
+  <table class="table table-striped table-hover mt-4">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Published At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let post of posts">
+        <td>{{ post.id }}</td>
+        <td>{{ post.title }}</td>
+        <td>
+          <span
+            class="badge"
+            [ngClass]="post.isPublished ? 'bg-success' : 'bg-warning'"
+          >
+            {{ post.isPublished ? "Published" : "Draft" }}
+          </span>
+        </td>
+        <td *ngIf="post.publishedAt; else noDate">
+          {{ post.publishedAt | date : "short" }}
+        </td>
+        <ng-template #noDate><td>-</td></ng-template>
+        <td>
+          <div class="btn-group" role="group">
+            <a
+              [routerLink]="['/admin/posts/edit', post.id]"
+              class="btn btn-sm btn-outline-info me-1"
+              >Edit</a
+            >
+            <button
+              (click)="onDeletePost(post.id!)"
+              class="btn btn-sm btn-outline-danger"
+            >
+              Delete
+            </button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="posts.length === 0">
+        <td colspan="5" class="text-center">No blog posts found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

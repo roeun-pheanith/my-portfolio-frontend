@@ -1,0 +1,51 @@
+<div class="container my-5">
+  <div class="row text-center mb-4">
+    <div class="col">
+      <h2>Featured Projects</h2>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let project of featuredProjects">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ project.title }}</h5>
+          <p class="card-text">
+            {{ project.description }}
+          </p>
+        </div>
+        <div class="card-footer">
+          <a
+            [routerLink]="['/projects', project.id]"
+            class="btn btn-outline-primary"
+            >Learn More</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container my-5">
+  <div class="row text-center mb-4">
+    <div class="col">
+      <h2>Latest Blog Posts</h2>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-4" *ngFor="let post of latestBlogPosts">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ post.title }}</h5>
+          <p class="card-text">{{ post.excerpt }}</p>
+        </div>
+        <div class="card-footer">
+          <a
+            [routerLink]="['/blog', post.slug]"
+            class="btn btn-outline-secondary"
+            >Read More</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

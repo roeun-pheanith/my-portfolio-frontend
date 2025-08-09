@@ -1,0 +1,32 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card text-center">
+        <div class="card-body">
+          <h2 class="card-title">Email Verification</h2>
+          <div *ngIf="verificationStatus === 'verifying'">
+            <p class="card-text">Verifying your email address...</p>
+          </div>
+          <div
+            *ngIf="verificationStatus === 'success'"
+            class="alert alert-success"
+          >
+            <p class="card-text">
+              Your email has been successfully verified! You can now log in.
+            </p>
+            <a routerLink="/auth/login" class="btn btn-primary">Go to Login</a>
+          </div>
+          <div
+            *ngIf="verificationStatus === 'error'"
+            class="alert alert-danger"
+          >
+            <p class="card-text">{{ errorMessage }}</p>
+            <a routerLink="/auth/signup" class="btn btn-secondary"
+              >Try Signing Up Again</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

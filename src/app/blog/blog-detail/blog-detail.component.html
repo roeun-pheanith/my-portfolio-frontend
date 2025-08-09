@@ -1,0 +1,61 @@
+<div class="container my-5">
+  <div *ngIf="isLoading" class="text-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && blogPost; else notFound">
+    <article>
+      <hr class="mt-5" />
+      <div class="comments-section mt-5">
+        <h3 class="mb-4">Comments ({{ comments.length }})</h3>
+
+        <div class="card p-3 mb-4" *ngIf="isAuthenticated">
+          <app-comment-form
+            [postId]="blogPost.id"
+            (commentCreated)="onCommentCreated($event)"
+          ></app-comment-form>
+        </div>
+        <div *ngIf="!isAuthenticated" class="alert alert-info">
+          Please log in to post a comment.
+        </div>
+
+        <ul class="list-unstyled">
+          <li class="mb-4" *ngFor="let comment of comments">
+            <div class="d-flex align-items-center">
+              <div>
+                <strong>{{ comment.username || "Anonymous" }}</strong>
+                <span class="text-muted ms-2">
+                  {{
+                    comment.createdAt
+                      ? (comment.createdAt | date : "short")
+                      : "—"
+                  }}
+                </span>
+              </div>
+              <button
+                *ngIf="canDeleteComment(comment)"
+                class="btn btn-sm btn-danger ms-auto"
+                (click)="deleteComment(comment.id)"
+              >
+                Delete
+              </button>
+            </div>
+            <p class="mt-2 mb-0">{{ comment.content }}</p>
+          </li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <ng-template #notFound>
+    <div class="text-center mt-5">
+      <h2>Blog Post Not Found</h2>
+      <p>
+        The blog post you are looking for does not exist or has been removed.
+      </p>
+      <a routerLink="/blog" class="btn btn-primary mt-3">Back to Blog Posts</a>
+    </div>
+  </ng-template>
+</div>

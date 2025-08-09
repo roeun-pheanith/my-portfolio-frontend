@@ -1,0 +1,57 @@
+<div class="container my-5">
+  <h2 *ngIf="!isEditMode">Create New Post</h2>
+  <h2 *ngIf="isEditMode">Edit Post</h2>
+
+  <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label for="title" class="form-label">Title</label>
+      <input
+        type="text"
+        id="title"
+        formControlName="title"
+        class="form-control"
+      />
+    </div>
+    <div class="mb-3">
+      <label for="content" class="form-label">Content</label>
+      <textarea
+        id="content"
+        formControlName="content"
+        class="form-control"
+      ></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="excerpt" class="form-label">Excerpt</label>
+      <textarea
+        id="excerpt"
+        formControlName="excerpt"
+        class="form-control"
+      ></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="thumbnailUrl" class="form-label">Thumbnail URL</label>
+      <input
+        type="text"
+        id="thumbnailUrl"
+        formControlName="thumbnailUrl"
+        class="form-control"
+      />
+    </div>
+    <div class="mb-3 form-check">
+      <input
+        type="checkbox"
+        id="isPublished"
+        formControlName="isPublished"
+        class="form-check-input"
+      />
+      <label for="isPublished" class="form-check-label">Publish Post</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary" *ngIf="!isEditMode">
+      Create Post
+    </button>
+    <button type="submit" class="btn btn-primary" *ngIf="isEditMode">
+      Update Post
+    </button>
+  </form>
+</div>

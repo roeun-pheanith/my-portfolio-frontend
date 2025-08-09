@@ -1,0 +1,105 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-4">
+            {{ isEditMode ? "Edit Experience" : "Add New Experience" }}
+          </h2>
+          <form [formGroup]="experienceForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="company" class="form-label">Company</label>
+              <input
+                id="company"
+                formControlName="company"
+                type="text"
+                class="form-control"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="title" class="form-label">Job Title</label>
+              <input
+                id="title"
+                formControlName="title"
+                type="text"
+                class="form-control"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="location" class="form-label">Location</label>
+              <input
+                id="location"
+                formControlName="location"
+                type="text"
+                class="form-control"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="type" class="form-label">Experience Type</label>
+              <select id="type" formControlName="type" class="form-control">
+                <option [ngValue]="null" disabled>Select a type</option>
+                <option *ngFor="let type of experienceTypes" [ngValue]="type">
+                  {{ type }}
+                </option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="startDate" class="form-label">Start Date</label>
+              <input
+                id="startDate"
+                formControlName="startDate"
+                type="date"
+                class="form-control"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="endDate" class="form-label">End Date</label>
+              <input
+                id="endDate"
+                formControlName="endDate"
+                type="date"
+                class="form-control"
+                [attr.disabled]="
+                  experienceForm.get('isCurrent')?.value ? true : null
+                "
+              />
+            </div>
+            <div class="mb-3 form-check">
+              <input
+                id="isCurrent"
+                formControlName="isCurrent"
+                type="checkbox"
+                class="form-check-input"
+              />
+              <label for="isCurrent" class="form-check-label"
+                >Currently work here</label
+              >
+            </div>
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea
+                id="description"
+                formControlName="description"
+                class="form-control"
+                rows="5"
+              ></textarea>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="experienceForm.invalid"
+              >
+                {{ isEditMode ? "Update Experience" : "Add Experience" }}
+              </button>
+              <a routerLink="/admin/experiences" class="btn btn-secondary"
+                >Cancel</a
+              >
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

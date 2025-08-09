@@ -1,0 +1,147 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-4">User Profile</h2>
+
+          <div *ngIf="!isEditMode">
+            <div class="text-center mb-4">
+              <img
+                [src]="
+                  userProfile?.profilePictureUrl ||
+                  'https://via.placeholder.com/150'
+                "
+                class="rounded-circle mb-3"
+                alt="Profile Picture"
+                width="150"
+                height="150"
+              />
+              <h4>{{ userProfile?.username }}</h4>
+              <p class="text-muted">{{ userProfile?.headline }}</p>
+            </div>
+            <hr />
+            <dl class="row">
+              <dt class="col-sm-3">Bio</dt>
+              <dd class="col-sm-9">{{ userProfile?.bio }}</dd>
+
+              <dt class="col-sm-3">Location</dt>
+              <dd class="col-sm-9">{{ userProfile?.location }}</dd>
+
+              <dt class="col-sm-3">Phone</dt>
+              <dd class="col-sm-9">{{ userProfile?.phoneNumber }}</dd>
+
+              <dt class="col-sm-3">GitHub</dt>
+              <dd class="col-sm-9">
+                <a [href]="userProfile?.githubUrl" target="_blank">{{
+                  userProfile?.githubUrl
+                }}</a>
+              </dd>
+
+              <dt class="col-sm-3">LinkedIn</dt>
+              <dd class="col-sm-9">
+                <a [href]="userProfile?.linkedinUrl" target="_blank">{{
+                  userProfile?.linkedinUrl
+                }}</a>
+              </dd>
+            </dl>
+
+            <div class="d-flex justify-content-end">
+              <button class="btn btn-primary" (click)="onToggleEditMode()">
+                Edit Profile
+              </button>
+            </div>
+          </div>
+
+          <form
+            *ngIf="isEditMode"
+            [formGroup]="profileForm"
+            (ngSubmit)="onSubmit()"
+          >
+            <div class="mb-3">
+              <label for="headline" class="form-label">Headline</label>
+              <input
+                id="headline"
+                formControlName="headline"
+                type="text"
+                class="form-control"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="bio" class="form-label">Bio</label>
+              <textarea
+                id="bio"
+                formControlName="bio"
+                class="form-control"
+              ></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="profilePictureUrl" class="form-label"
+                >Profile Picture URL</label
+              >
+              <input
+                id="profilePictureUrl"
+                formControlName="profilePictureUrl"
+                type="url"
+                class="form-control"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="location" class="form-label">Location</label>
+              <input
+                id="location"
+                formControlName="location"
+                type="text"
+                class="form-control"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="phoneNumber" class="form-label">Phone Number</label>
+              <input
+                id="phoneNumber"
+                formControlName="phoneNumber"
+                type="tel"
+                class="form-control"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="githubUrl" class="form-label">GitHub URL</label>
+              <input
+                id="githubUrl"
+                formControlName="githubUrl"
+                type="url"
+                class="form-control"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="linkedinUrl" class="form-label">LinkedIn URL</label>
+              <input
+                id="linkedinUrl"
+                formControlName="linkedinUrl"
+                type="url"
+                class="form-control"
+              />
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <button
+                type="submit"
+                class="btn btn-success"
+                [disabled]="profileForm.invalid"
+              >
+                Save Changes
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                (click)="onToggleEditMode()"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

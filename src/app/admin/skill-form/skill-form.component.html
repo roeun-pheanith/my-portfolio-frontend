@@ -1,0 +1,57 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-4">
+            {{ isEditMode ? "Edit Skill" : "Add New Skill" }}
+          </h2>
+          <form [formGroup]="skillForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="name" class="form-label">Skill Name</label>
+              <input
+                id="name"
+                formControlName="name"
+                type="text"
+                class="form-control"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="proficiency" class="form-label"
+                >Proficiency Level</label
+              >
+              <input
+                id="proficiency"
+                formControlName="proficiency"
+                type="text"
+                class="form-control"
+              />
+            </div>
+            <div class="mb-3 form-check">
+              <input
+                id="isFeatured"
+                formControlName="isFeatured"
+                type="checkbox"
+                class="form-check-input"
+              />
+              <label for="isFeatured" class="form-check-label"
+                >Featured on profile</label
+              >
+            </div>
+
+            <div class="d-grid gap-2">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="skillForm.invalid"
+              >
+                {{ isEditMode ? "Update Skill" : "Add Skill" }}
+              </button>
+              <a routerLink="/admin/skills" class="btn btn-secondary">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

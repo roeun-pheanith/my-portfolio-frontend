@@ -1,0 +1,60 @@
+<div class="container py-5">
+  <h2 class="text-center mb-5">Professional Experience</h2>
+  <div *ngIf="isLoading" class="text-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+  <div
+    *ngIf="!isLoading && experiences.length === 0"
+    class="text-center text-muted"
+  >
+    No experiences to display.
+  </div>
+  <div *ngIf="!isLoading && experiences.length > 0" class="row">
+    <div class="col-lg-12">
+      <ul class="timeline">
+        <li *ngFor="let experience of experiences">
+          <div class="timeline-badge" [ngSwitch]="experience.type">
+            <i class="bi bi-briefcase" *ngSwitchCase="'WORK'"></i>
+            <i class="bi bi-person-workspace" *ngSwitchCase="'FREELANCE'"></i>
+            <i class="bi bi-hand-thumbs-up" *ngSwitchCase="'VOLUNTEER'"></i>
+            <i class="bi bi-book" *ngSwitchCase="'EDUCATION'"></i>
+            <i class="bi bi-code-slash" *ngSwitchCase="'INTERNSHIP'"></i>
+            <i class="bi bi-gear" *ngSwitchDefault></i>
+          </div>
+          <div class="timeline-panel">
+            <div class="timeline-heading">
+              <h4 class="timeline-title">{{ experience.title }}</h4>
+              <p class="text-muted">
+                <small class="text-nowrap"
+                  ><i class="bi bi-building me-2"></i
+                  >{{ experience.company }}</small
+                >
+              </p>
+              <p class="text-muted">
+                <small class="text-nowrap"
+                  ><i class="bi bi-geo-alt me-2"></i
+                  >{{ experience.location }}</small
+                >
+              </p>
+              <p>
+                <small class="text-muted">
+                  <i class="bi bi-calendar me-2"></i
+                  >{{ experience.startDate | date : "MMM yyyy" }} -
+                  <span *ngIf="experience.isCurrent">Present</span>
+                  <span *ngIf="!experience.isCurrent">{{
+                    experience.endDate | date : "MMM yyyy"
+                  }}</span>
+                </small>
+              </p>
+            </div>
+            <div class="timeline-body">
+              <p>{{ experience.description }}</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

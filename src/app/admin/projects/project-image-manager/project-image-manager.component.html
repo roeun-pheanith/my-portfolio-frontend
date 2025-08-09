@@ -1,0 +1,63 @@
+<div class="card mt-4">
+  <div class="card-header">
+    <h5 class="mb-0">Project Images</h5>
+  </div>
+  <div class="card-body">
+    <div class="mb-3">
+      <label for="imageUpload" class="form-label">Upload New Image</label>
+      <div class="input-group">
+        <input
+          type="file"
+          class="form-control"
+          id="imageUpload"
+          (change)="onFileSelected($event)"
+        />
+        <button
+          class="btn btn-primary"
+          (click)="uploadImage()"
+          [disabled]="!selectedFile || uploading"
+        >
+          <span
+            *ngIf="uploading"
+            class="spinner-border spinner-border-sm"
+            role="status"
+            aria-hidden="true"
+          ></span>
+          {{ uploading ? "Uploading..." : "Upload" }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="images.length > 0; else noImages">
+      <div class="row g-2">
+        <div class="col-6 col-md-4 col-lg-3" *ngFor="let image of images">
+          <div class="position-relative">
+            <img
+              [src]="image.imageUrl"
+              class="img-fluid rounded"
+              alt="{{ image.caption || image.fileName }}"
+              style="width: 100%; height: 150px; object-fit: cover"
+            />
+            <button
+              class="btn btn-danger btn-sm position-absolute top-0 end-0 m-1"
+              (click)="deleteImage(image.id)"
+            >
+              &times;
+            </button>
+            <div
+              class="position-absolute bottom-0 start-0 w-100 p-1 text-white bg-dark bg-opacity-75"
+              *ngIf="image.caption"
+            >
+              <small>{{ image.caption }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-template #noImages>
+      <p class="text-muted text-center mt-3">
+        No images uploaded for this project yet.
+      </p>
+    </ng-template>
+  </div>
+</div>

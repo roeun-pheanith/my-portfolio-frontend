@@ -1,0 +1,104 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-4">
+            {{ isEditMode ? "Edit Project" : "Create New Project" }}
+          </h2>
+          <form [formGroup]="projectForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+              <input
+                id="title"
+                formControlName="title"
+                type="text"
+                class="form-control"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea
+                id="description"
+                formControlName="description"
+                class="form-control"
+                rows="5"
+              ></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="projectUrl" class="form-label">Project URL</label>
+              <input
+                id="projectUrl"
+                formControlName="projectUrl"
+                type="url"
+                class="form-control"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="githubUrl" class="form-label">GitHub URL</label>
+              <input
+                id="githubUrl"
+                formControlName="githubUrl"
+                type="url"
+                class="form-control"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="startDate" class="form-label">Start Date</label>
+              <input
+                id="startDate"
+                formControlName="startDate"
+                type="date"
+                class="form-control"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="endDate" class="form-label">End Date</label>
+              <input
+                id="endDate"
+                formControlName="endDate"
+                type="date"
+                class="form-control"
+              />
+            </div>
+
+            <div class="mb-3 form-check">
+              <input
+                id="isFeatured"
+                formControlName="isFeatured"
+                type="checkbox"
+                class="form-check-input"
+              />
+              <label for="isFeatured" class="form-check-label"
+                >Feature this project</label
+              >
+            </div>
+
+            <div class="d-grid gap-2">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="projectForm.invalid"
+              >
+                {{ isEditMode ? "Update Project" : "Create Project" }}
+              </button>
+              <a routerLink="/admin/projects" class="btn btn-secondary"
+                >Cancel</a
+              >
+            </div>
+          </form>
+
+          <app-project-image-manager
+            *ngIf="isEditMode && projectId"
+            [projectId]="projectId!"
+          ></app-project-image-manager>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

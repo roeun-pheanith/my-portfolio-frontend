@@ -1,0 +1,47 @@
+<div class="container my-5">
+  <div class="row text-center mb-4">
+    <div class="col">
+      <h2>Admin Dashboard</h2>
+      <p class="lead">
+        Welcome, Administrator. Manage your site's content here.
+      </p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">Portfolio Projects</h5>
+          <p class="card-text">
+            You have <strong>{{ portfolioCount }}</strong> projects in your
+            portfolio.
+          </p>
+          <a routerLink="/admin/projects/new" class="btn btn-primary mt-3"
+            >Create New Project</a
+          >
+          <a routerLink="/admin/projects" class="btn btn-secondary mt-3 ms-2"
+            >View All Projects</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">Blog Posts</h5>
+          <p class="card-text">
+            You have <strong>{{ blogPostCount }}</strong> blog posts.
+          </p>
+          <a routerLink="/admin/posts/new" class="btn btn-primary mt-3"
+            >Create New Post</a
+          >
+          <a routerLink="/admin/posts" class="btn btn-secondary mt-3 ms-2"
+            >View All Posts</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
